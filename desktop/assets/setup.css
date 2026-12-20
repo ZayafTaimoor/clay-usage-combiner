@@ -1,0 +1,57 @@
+body.setup { height:100dvh; overflow:auto; color:hsl(var(--foreground)); background:hsl(var(--background)); }
+.setup #root { height:auto; min-height:100%; display:grid; place-items:center; }
+.setup main { margin:auto; width:min(100%,660px); padding:clamp(16px,4vw,40px); }
+.setup header,.setup section,.setup footer { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.setup header b { font: 600 23px var(--reading); letter-spacing:-1px; }
+.setup header b:before { content:'C'; font:600 17px var(--ui); display:inline-grid; place-content:center; background:#c96442; color:white; width:32px; height:32px; border-radius:10px; margin-right:10px; }
+.setup h1 { margin:22px 0 6px; font:400 clamp(29px,4vw,38px)/1.12 var(--reading); letter-spacing:-.04em; }
+.setup h2 { margin:20px 0 7px; font:600 14px var(--ui); }
+.setup p,.setup small { color:hsl(var(--muted-foreground)); overflow-wrap:anywhere; }
+.setup article { border-radius:16px; border:1px solid hsl(var(--border)); background:hsl(var(--card)); box-shadow:var(--lift); }
+.setup section { padding:14px 16px; }
+.setup section > div { min-width:0; }
+.setup section > div + div { display:grid; gap:5px; flex:none; }
+.setup section + section { border-top:1px solid hsl(var(--border)); }
+.setup section p,.setup .explain { font-size:13px; white-space:pre-line; margin-top:3px; }
+.setup .explain { margin-top:16px; }
+.setup button,#clay-manage { background:hsl(var(--card)); padding:7px 12px; border:1px solid hsl(var(--input)); border-radius:10px; white-space:nowrap; font:500 13px/1.4 var(--ui); }
+.setup button:hover:enabled,#clay-manage:hover { background:hsl(var(--accent)); }
+.setup footer button:enabled { background:#b45032; color:white; border-color:transparent; padding:10px 16px; }
+.setup button:disabled,.setup [aria-busy] button { opacity:.55; cursor:wait; }
+.setup #message { margin:12px 0; font-size:14px; color:hsl(var(--primary)); }
+#clay-manage { position:fixed; right:12px; top:10px; z-index:41; text-decoration:none; color:hsl(var(--foreground)); }
+body:has(#clay-manage) .pwa-header-safe { padding-right:220px; }
+#drive-open,#clay-drive :is(button,input,select) { padding:7px 12px; border:1px solid hsl(var(--input)); border-radius:10px; font:500 13px/1.4 var(--ui); color:hsl(var(--foreground)); background:hsl(var(--card)); }
+body > #drive-open { position:fixed; top:10px; right:128px; z-index:41; }
+#clay-drive { color:hsl(var(--foreground)); background:hsl(var(--card)); margin:auto; width:min(530px,94vw); max-height:86dvh; padding:22px; border:1px solid hsl(var(--border)); border-radius:20px; box-shadow:0 18px 80px #0003; overflow:auto; overflow-wrap:anywhere; font:14px/1.5 var(--ui); }
+#clay-drive::backdrop { background:#16131066; backdrop-filter:blur(4px); }
+#clay-drive header { display:flex; align-items:center; justify-content:space-between; }
+#clay-drive h2 { font:500 28px var(--reading); margin:0; letter-spacing:-.04em; }
+#clay-drive h3 { margin:19px 0 5px; font:600 15px var(--ui); }
+#clay-drive p { color:hsl(var(--muted-foreground)); margin:7px 0; }
+#clay-drive pre { white-space:pre-wrap; font:inherit; user-select:text; margin:4px 0 16px; overflow-wrap:anywhere; }
+#clay-drive .drive-transcript { max-height:36dvh; overflow:auto; background:hsl(var(--background)); padding:14px; border-radius:12px; }
+#clay-drive .drive-item:not([hidden]) { display:grid; justify-items:start; padding:6px 0; }
+#clay-drive .drive-item button { text-align:left; }
+#clay-drive input[type=checkbox] { width:auto; }
+#clay-drive .drive-warning,#folder-drop.dropping { border-left:3px solid #c96442; padding-left:10px; }
+#clay-drive textarea { width:100%; font:inherit; background:hsl(var(--background)); padding:10px; border:1px solid hsl(var(--border)); border-radius:10px; margin-top:12px; }
+@media (prefers-reduced-motion:no-preference) { #drive-open[data-synced=true] { animation:drive-enter .22s ease-out; } }
+#clay-drive code { display:block; font-size:24px; letter-spacing:3px; user-select:all; margin-block:16px; }
+#clay-drive .drive-body > div { padding-block:12px; border-bottom:1px solid hsl(var(--border)); }
+#clay-drive :is(select,input) { width:100%; margin-top:10px; }
+#clay-drive button { margin:5px 6px 0 0; max-width:100%; white-space:normal; }
+#clay-drive .drive-body > button:first-of-type { color:white; background:#a4492d; }
+#clay-drive button:disabled { opacity:.6; }
+#clay-drive button:hover:enabled,#drive-open:hover { box-shadow:0 0 0 2px #c9644277; }
+@media (prefers-reduced-motion:no-preference) {
+  #clay-drive[open] { animation:drive-enter .18s ease-out; }
+  #clay-drive[aria-busy] [role=status] { animation:drive-wait .9s ease-in-out infinite alternate; }
+  #clay-drive button,#drive-open { transition:box-shadow .14s,transform .14s; }
+  #clay-drive button:active,#drive-open:active { transform:scale(.97); }
+  @keyframes drive-enter { from { opacity:0; transform:translateY(7px); } }
+  @keyframes drive-wait { to { opacity:.65; } }
+}
+body:has(#clay-manage) .clay-welcome .grid { display:none; }
+body:has(#clay-manage) :is(button[title="Show all commands"],a[href*="discord"],button[aria-label="Open settings panel"]) { display:none; }
+@media (max-width:767px) { #clay-manage { right:6px; top:8px; padding:5px 8px; } }

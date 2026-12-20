@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clay Desktop · Claude and GPT in one workspace</title>
+<meta name="description" content="Clay Desktop combines your Claude and ChatGPT / Codex accounts in one Windows workspace, with GPT limit fallback to Claude Opus, effort sliders, live progress and signed updates.">
+<style>
+  :root{--bg:#faf9f5;--fg:#1f1e1d;--muted:#6b6862;--card:#fff;--line:#e6e2d8;--accent:#c96442;--gpt:#10a37f}
+  @media (prefers-color-scheme:dark){:root{--bg:#1a1917;--fg:#f0eee6;--muted:#a8a49b;--card:#24231f;--line:#3a3833}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .logo{display:flex;align-items:center;gap:10px;font:600 22px Georgia,serif;letter-spacing:-.5px}
+  .logo b{display:grid;place-content:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font:600 18px system-ui}
+  nav a{margin-left:18px;color:var(--fg);text-decoration:none;font-weight:500}
+  .hero{padding:64px 0 40px;text-align:center}
+  h1{font:400 clamp(36px,6vw,62px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:0 0 18px}
+  .hero p{max-width:640px;margin:0 auto 30px;color:var(--muted);font-size:19px}
+  .cta{display:inline-flex;gap:10px;align-items:center;padding:14px 24px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:17px;box-shadow:0 8px 30px #c9644244;transition:transform .15s}
+  .cta:hover{transform:translateY(-1px)}
+  .sub{display:block;margin-top:12px;color:var(--muted);font-size:14px}
+  .demo{margin:44px auto 0;max-width:760px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px 20px;box-shadow:0 20px 60px #0000001a;font-size:14px}
+  .demo .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px}
+  .pill.c{border-color:var(--accent)} .pill.g{border-color:var(--gpt)} .pill.w{background:#b42318;border-color:#b42318;color:#fff}
+  .note{border-left:3px solid #b54708;padding:8px 12px;background:#b5470812;border-radius:6px;margin:8px 0}
+  .prog{float:right;width:240px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px 12px;font-size:12px;line-height:1.5}
+  .prog i{display:block;height:3px;background:var(--line);border-radius:2px;margin:3px 0 5px}.prog i:after{content:"";display:block;width:66%;height:100%;background:var(--accent);border-radius:2px}
+  section{padding:56px 0}
+  h2{font:400 34px Georgia,serif;letter-spacing:-.03em;margin:0 0 26px;text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px}
+  .card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+  ol.steps{max-width:720px;margin:0 auto;padding-left:22px}
+  ol.steps li{margin:0 0 14px}
+  code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+  @media (prefers-reduced-motion:reduce){.cta{transition:none}}
+  @media (max-width:640px){.prog{float:none;width:auto;margin:0 0 10px}nav a:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><b>C</b>Clay</div>
+    <nav><a href="#features">Features</a><a href="#install">Install</a><a href="https://github.com/ZayafTaimoor/clay-usage-combiner">GitHub</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Claude and GPT.<br>One workspace. No dead ends.</h1>
+    <p>Clay Desktop combines your own Claude and ChatGPT / Codex accounts on Windows. When GPT hits its usage limit, Clay tells you and keeps going on Claude Opus 5.5. It never buys credits.</p>
+    <a class="cta" id="download" href="https://github.com/ZayafTaimoor/clay-usage-combiner/releases/latest">⬇ Download for Windows</a>
+    <span class="sub" id="version">Free · Windows 10/11 x64 · signed in-app updates</span>
+
+    <div class="demo" aria-hidden="true">
+      <div class="prog"><b>Working · 1:42</b><i></i>Chunk 2/3: Writing tests<br>Now: Edit · quota.mjs<br>✓ Read the code</div>
+      <div class="row"><span class="pill g">GPT 6.3 Astra ▾</span><span class="pill">⇄ Switch to Claude</span><span class="pill">Effort ━━●━ High</span><span class="pill">Ask before tools</span></div>
+      <div class="note">⚠ GPT usage limit exhausted for gpt-6.3-astra (resets around 14:05), and no GPT credits are available on your signed-in accounts. Clay switched this chat to Claude Opus 5.5.</div>
+      <p style="margin:8px 0 0">Sure. I'll add the fallback test next…</p>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>Everything in one place</h2>
+    <div class="grid">
+      <div class="card"><h3>Usage-limit fallback</h3><p>Clay checks for free whether your GPT accounts can still answer. When they can't, it switches to Opus 5.5 and tells you when GPT resets.</p></div>
+      <div class="card"><h3>Effort sliders</h3><p>Claude: Low → Max. GPT: Minimal → Extra high. Each provider gets its own levels, saved per model.</p></div>
+      <div class="card"><h3>Live progress</h3><p>A small side panel shows the current chunk, action and elapsed time while the agent works.</p></div>
+      <div class="card"><h3>Per-chat Bypass</h3><p>Let tools run without asking in one chat, with a confirmation and a clear red badge. It is off by default.</p></div>
+      <div class="card"><h3>Clay Drive</h3><p>Continue a conversation on another PC through your own private GitHub repository. You choose which chats to share.</p></div>
+      <div class="card"><h3>Signed updates</h3><p>Clay updates itself from this project's GitHub releases, and only installs updates that carry a valid signature.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install in two minutes</h2>
+    <ol class="steps">
+      <li>Install the prerequisites: <a href="https://git-scm.com/download/win">Git for Windows</a> and <a href="https://docs.claude.com/en/docs/claude-code/setup">Claude Code</a>. WebView2 is already on Windows 11.</li>
+      <li><a href="https://github.com/ZayafTaimoor/clay-usage-combiner/releases/latest">Download <code>ClaySetup-x64.exe</code></a> and run it. No admin rights are needed. If SmartScreen warns you, choose <b>More info → Run anyway</b> only for files from this site.</li>
+      <li>Open <b>Clay Desktop</b>, choose a project folder, and connect Claude and/or ChatGPT in your browser.</li>
+      <li>Click <b>Open workspace</b>. Updates arrive in the app: <b>Download update → Restart to update</b>.</li>
+    </ol>
+  </section>
+
+  <footer>
+    Clay includes a modified version of <a href="https://github.com/siteboon/claudecodeui">CloudCLI UI</a> (AGPL-3.0-or-later). Provider limits and terms apply to your own accounts.
+  </footer>
+</div>
+<script>
+  // Show the current version and link straight to the installer when the release API answers.
+  fetch('https://api.github.com/repos/ZayafTaimoor/clay-usage-combiner/releases/latest').then(r => r.ok ? r.json() : null).then(release => {
+    if (!release) return;
+    const asset = (release.assets || []).find(a => /^ClaySetup-.*-x64\.exe$/.test(a.name));
+    if (asset) document.getElementById('download').href = asset.browser_download_url;
+    document.getElementById('version').textContent = `Version ${release.tag_name.replace(/^v/, '')} · Windows 10/11 x64 · signed in-app updates`;
+  }).catch(() => {});
+</script>
+</body>
+</html>

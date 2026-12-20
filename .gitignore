@@ -1,0 +1,24 @@
+# Build output and installers (published as GitHub release assets, never committed)
+target/
+release/
+*.exe
+*.zip
+__pycache__/
+
+# Never commit accounts, keys, chat data or local config
+Accounts/
+gateway.yaml
+config.yaml
+proxy-key.txt
+data-root.txt
+workspaces.json
+quota.json
+*.db
+*.sqlite
+*.jsonl
+*.pem
+*.key
+.env
+.claude/
+Updates/
+release-key/
